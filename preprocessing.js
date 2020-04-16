@@ -1,5 +1,6 @@
 var fs = require('fs');
 var path = require('path')
+const { PreprocessorInstructor, TYPE} = require("./lib/preprocessorInstruction")
 const {PreprocessorRef, REFManager} = require("./lib/preprocessorRef")
 const {PreprocessorInclude, IncludeManager} = require("./lib/preprocessorInclude")
 
