@@ -1,29 +1,31 @@
 {
   "name": "doc_preprocessing",
   "version": "1.0.0",
-  "description": "",
+  "description": "Preprocess 4D doc to be built by docusaurus",
   "main": "preprocessing.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "author": "",
-  "license": "ISC",
+  "author": "Guillaume kotulski <guillaume.kotulski@4d.com>",
+  "license": "MIT",
   "dependencies": {
     "yargs": "^15.3.1"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/gkotulski/docPreprocessing.git"
+    "url": "git+https://github.com/gkotulski/docPreprocessing.git"
   },
   "keywords": [
     "4d",
     "preprocesssing",
     "markdown"
   ],
-  "author": "Guillaume kotulski <guillaume.kotulski@4d.com>",
-  "license": "MIT",
   "bugs": {
     "url": "https://github.com/gkotulski/docPreprocessing/issues"
   },
-  "homepage": "https://github.com/gkotulski/docPreprocessing"
+  "homepage": "https://github.com/gkotulski/docPreprocessing",
+  "directories": {
+    "lib": "lib"
+  },
+  "publishConfig": { "registry": "https://npm.pkg.github.com/" }
 }
