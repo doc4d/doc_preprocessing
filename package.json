@@ -1,6 +1,6 @@
 {
   "name": "@gkotulski/doc_preprocessing",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Preprocess 4D doc to be built by docusaurus",
   "main": "preprocessing.js",
   "scripts": {
@@ -15,6 +15,9 @@
     "type": "git",
     "url": "git+https://github.com/gkotulski/doc_preprocessing.git"
   },
+  "bin": {
+    "doc_preprocess": "./preprocessing.js"
+  },
   "keywords": [
     "4d",
     "preprocesssing",
@@ -27,5 +30,7 @@
   "directories": {
     "lib": "lib"
   },
-  "publishConfig": { "registry": "https://npm.pkg.github.com/" }
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/"
+  }
 }
