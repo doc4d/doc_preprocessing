@@ -52,8 +52,6 @@ class Preprocessing {
         this._includeManager = new IncludeManager()
     }
 
-
-
     collect() {
 
         getFileList(this._path).forEach(file => {
@@ -74,7 +72,7 @@ class Preprocessing {
                                 let item = new PreprocessorRef()
                                 item.start = match.index + match[0].length
                                 item.ID = keywords[1]
-                                item.filename = path.basename(file,extension);
+                                item.filePath = currentPath;
                                 stack.push(item)
                             }
                             else
@@ -97,7 +95,7 @@ class Preprocessing {
           });
     }
 
-    _resolveInclude(inContent) {
+    _resolveInclude(inContent, inPath) {
         let re = /(<!--)(.*?)(-->)([\r]?[\n])?/g
         let match
         let startIndex = 0
@@ -109,10 +107,15 @@ class Preprocessing {
                 case TYPE.INCLUDE:
                     if(keywords.length > 1)
                     {
-                        let c = this._refManager.getContentFromID(keywords[1])
-                        const lineEnding = match[4] != undefined ? match[4] : ""
-                        c = trimFirstLineBreak(c) + lineEnding
-                        currentContent += this._resolveInclude(c)
+                        let value = this._refManager.getContentFromID(keywords[1])
+                        if(value.error === true) {
+                            const lineEnding = match[4] != undefined ? match[4] : ""
+                            let c = trimFirstLineBreak(value.content) + lineEnding
+                            currentContent += this._resolveInclude(c, inPath)
+                        }
+                        else {
+                            console.error("The include \'" + keywords[1] + "\' in path " + inPath + " has an invalid reference")
+                        }
                     }
                     break
             }
@@ -124,7 +127,7 @@ class Preprocessing {
 
     resolve(inPath) {
         const content = fs.readFileSync(inPath, 'utf8');
-        return this._resolveInclude(content)
+        return this._resolveInclude(content, inPath)
     }
 
     write(inPath, newContent) {
