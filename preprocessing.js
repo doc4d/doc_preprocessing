@@ -5,6 +5,7 @@ var path = require('path')
 const { PreprocessorInstructor, TYPE} = require("./lib/preprocessorInstruction")
 const {PreprocessorRef, REFManager} = require("./lib/preprocessorRef")
 const {PreprocessorInclude, IncludeManager} = require("./lib/preprocessorInclude")
+const log = require('./lib/log')
 
 function trimFirstLineBreak(inText) {
     let text = ""
@@ -28,6 +29,7 @@ function trimFirstLineBreak(inText) {
 
     return text
 }
+
 
 function getFileList(dir, parent, filelist) {
     const files = fs.readdirSync(dir);
@@ -77,7 +79,7 @@ class Preprocessing {
                             }
                             else
                             {
-                                console.log("Missing id for reference")
+                                log.show(log.MESSAGE.ERROR, "Missing id for reference")
                             }
                         break
                         case "END":
@@ -94,7 +96,7 @@ class Preprocessing {
 
           });
     }
-
+    
     _resolveInclude(inContent, inPath) {
         let re = /(<!--)(.*?)(-->)([\r]?[\n])?/g
         let match
@@ -114,7 +116,7 @@ class Preprocessing {
                             currentContent += this._resolveInclude(c, inPath)
                         }
                         else {
-                            console.error("The include \'" + keywords[1] + "\' in path " + inPath + " has an invalid reference")
+                            log.show(log.MESSAGE.WARNING, "The include \'" + keywords[1] + "\' in path " + inPath + " has an invalid reference")
                         }
                     }
                     break
@@ -174,5 +176,5 @@ else if(args.path && args.force) {
     preprocessor.run()
 }
 else {
-    console.error("Options not recognized")
+    log.show(log.MESSAGE.ERROR, "Options not recognized")
 }
