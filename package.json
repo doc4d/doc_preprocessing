@@ -29,8 +29,5 @@
   "homepage": "https://github.com/gkotulski/doc_preprocessing",
   "directories": {
     "lib": "lib"
-  },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com/"
   }
 }
