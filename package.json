@@ -4,7 +4,7 @@
   "description": "Preprocess 4D doc to be built by docusaurus",
   "main": "preprocessing.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 0"
   },
   "author": "Guillaume kotulski <guillaume.kotulski@4d.com>",
   "license": "MIT",
