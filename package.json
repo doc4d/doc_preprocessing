@@ -4,7 +4,7 @@
   "description": "Preprocess 4D doc to be built by docusaurus",
   "main": "preprocessing.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 0"
+    "test": "mocha"
   },
   "author": "Guillaume kotulski <guillaume.kotulski@4d.com>",
   "license": "MIT",
@@ -29,5 +29,9 @@
   "homepage": "https://github.com/gkotulski/doc_preprocessing",
   "directories": {
     "lib": "lib"
+  },
+  "devDependencies": {
+    "chai": "^4.2.0",
+    "mocha": "^7.1.2"
   }
 }
