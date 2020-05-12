@@ -1,5 +1,6 @@
 const preproc = require("../lib/preprocessor")
 var assert = require('chai').assert;
+const glob = require("glob")
 
 const fs = require('fs');
 var rmDir = function(dir, rmSelf) {
@@ -52,7 +53,7 @@ describe('Preprocessor', function() {
       });
     });
 
-    describe('Include', function() {
+    describe('After post process', function() {
         const folderPath = "./test/Resources/"
         const dest = "./test/OUTPUT/"
         if(fs.existsSync(dest))
@@ -60,6 +61,20 @@ describe('Preprocessor', function() {
 
         var p = new preproc.Preprocessing(folderPath, dest)
         p.run()
+
+        it('Files consistency', function() {
+            var bi = 0
+            fs.readdirSync(folderPath).forEach(file => {
+                bi++
+              });
+              var ai = 0
+              fs.readdirSync(dest).forEach(file => {
+                  ai++
+                });
+            assert.notEqual(ai, 0)
+            assert.equal(bi, ai)
+        });
+
         it('Check include', function() {
             const content = fs.readFileSync(dest + "Test_Include/include.md")
             const map = p._refManager._ref
