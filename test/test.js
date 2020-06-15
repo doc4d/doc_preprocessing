@@ -1,7 +1,7 @@
 const preproc = require("../lib/preprocessor")
 var assert = require('chai').assert;
 const glob = require("glob")
-
+ 
 const fs = require('fs');
 var rmDir = function(dir, rmSelf) {
     var files;
