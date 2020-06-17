@@ -1,6 +1,6 @@
 {
   "name": "@gkotulski/doc_preprocessing",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Preprocess 4D doc to be built by docusaurus",
   "main": "preprocessing.js",
   "scripts": {
