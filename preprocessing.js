@@ -17,6 +17,7 @@ function write(inPath, newContent) {
 }
 
 if(args.path) {
+    console.time("Preprocessing")
     let startPath = args.path
     let lastChar = startPath[startPath.length - 1]
     let output = args.output
@@ -33,10 +34,10 @@ if(args.path) {
                 preprocessor.run()
             }
 
-            if(args.syntax)
+            if(args.syntax != undefined)
             {
-                let c = preprocessor._refManager.formatToJSON('.')
-                var dir = args.syntaxDir != undefined ? args.syntaxDir.replace('*', element) : ""
+                let c = preprocessor._refManager.formatToJSON('.', '#')
+                var dir = typeof(args.syntax) === "string" ? args.syntax.replace('*', element): ""
                 write(dir + "syntax" + element.toUpperCase() + ".json", JSON.stringify(c, null, "\t"))
             }
         });
@@ -53,10 +54,12 @@ if(args.path) {
 
         if(args.syntax)
         {
-            let c = preprocessor._refManager.formatToJSON('.')
-            fs.writeFileSync("syntaxEN.json", JSON.stringify(c, null, "\t"), 'utf8')
+            let c = preprocessor._refManager.formatToJSON('.', '#')
+            var dir = typeof(args.syntax) === "string" ? args.syntax: ""
+            write(dir + "syntaxEN.json", JSON.stringify(c, null, "\t"), 'utf8')
         }
     }
+    console.timeEnd("Preprocessing")
 }
 
 
