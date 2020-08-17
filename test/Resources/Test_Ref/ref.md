@@ -7,3 +7,8 @@
 <!-- REF ref3 -->
 Testref3
 <!-- END REF -->
+
+<!-- REF IRef -->
+Test IRef
+<!-- INCLUDE $1 -->
+<!-- END REF -->
