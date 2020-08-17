@@ -3,7 +3,7 @@
 This library helps the markdown writers by adding invisible commands in markdown.
 Have the possibility to "include" and "ref" any markdown part with invisible commands.
 
-This package can be added in the current project by adding @"@gkotulski/doc_preprocessing": "^1.0.5"@ in the package.json
+This package can be added in the current project by adding "@4dsas/doc_preprocessing": "^1.0.5" in the package.json
 It adds special command to help writing markdown
 All commands will disappear during the preprocess.
 
