@@ -2,7 +2,7 @@
 
 <!-- REF ref1 -->Testref1<!-- END REF -->
 
-<!-- REF ref2 -->Testref2
+<!-- REF ref version2 -->Testref2
 <!-- END REF -->
 <!-- REF ref3 -->
 Testref3

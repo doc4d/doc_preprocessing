@@ -41,7 +41,7 @@ describe('Preprocessor', function() {
         assert.equal(ref.content, "Testref1")
         assert.equal(ref.filePath, folderPath + "ref.md")
 
-        ref = map.get("ref2")
+        ref = map.get("ref version2")
         assert.equal(ref.content.trim(), "Testref2")
         assert.isAbove(ref.content.length, "Testref2".length)
         assert.equal(ref.content.search("Testref2"), 0)
