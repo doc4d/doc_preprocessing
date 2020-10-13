@@ -21,13 +21,14 @@ if(args.path) {
     let startPath = args.path
     let lastChar = startPath[startPath.length - 1]
     let output = args.output
+    let config = args.config != undefined ? args.config : "";
 
     if(lastChar == '*')
     {
         startPath = startPath.substring(0, startPath.length - 1)
         const folders = getDirectories(startPath)
         folders.forEach(element => {
-            var preprocessor = new preproc.Preprocessing(startPath + '/' + element + '/', output + '/' + element + '/')
+            var preprocessor = new preproc.Preprocessing(startPath + '/' + element + '/', output + '/' + element + '/', config)
             if(output == undefined) {
                 preprocessor.collect()
             } else {
@@ -44,7 +45,7 @@ if(args.path) {
     }
     else
     {
-        var preprocessor = new preproc.Preprocessing(args.path, output)
+        var preprocessor = new preproc.Preprocessing(args.path, output, config)
 
         if(output == undefined) {
             preprocessor.collect()
