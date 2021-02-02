@@ -31,7 +31,7 @@ describe('Preprocessor', function() {
         p.collect()
       it('Number of references', function() {
         const map = p._refManager._ref
-        assert.equal(map.size,3)
+        assert.equal(map.size,6)
       });
       it('List of references', function() {
         
@@ -50,6 +50,10 @@ describe('Preprocessor', function() {
         assert.equal(ref.content.trim(), "Testref3")
         assert.isAbove(ref.content.length, "Testref3".length)
         assert.isAbove(ref.content.search("Testref3"), 0)
+
+        ref = map.get("ref2.New collection.summary")
+        console.log(map)
+        assert.equal(ref.content.trim(), "new Collection")
       });
     });
 
