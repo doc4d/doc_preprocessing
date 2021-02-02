@@ -1,6 +1,6 @@
 {
-  "name": "@gkotulski/doc_preprocessing",
-  "version": "1.0.8",
+  "name": "@4dsas/doc_preprocessing",
+  "version": "1.0.12",
   "description": "Preprocess 4D doc to be built by docusaurus",
   "main": "preprocessing.js",
   "scripts": {
@@ -13,7 +13,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gkotulski/doc_preprocessing.git"
+    "url": "git+https://github.com/doc4d/doc_preprocessing.git"
   },
   "bin": {
     "doc_preprocess": "./preprocessing.js"
@@ -24,9 +24,9 @@
     "markdown"
   ],
   "bugs": {
-    "url": "https://github.com/gkotulski/doc_preprocessing/issues"
+    "url": "https://github.com/doc4d/doc_preprocessing/issues"
   },
-  "homepage": "https://github.com/gkotulski/doc_preprocessing",
+  "homepage": "https://github.com/doc4d/doc_preprocessing",
   "directories": {
     "lib": "lib"
   },
