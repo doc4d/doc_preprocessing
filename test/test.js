@@ -1,6 +1,5 @@
 const preproc = require("../lib/preprocessor")
 var assert = require('chai').assert;
-const glob = require("glob")
  
 const fs = require('fs');
 var rmDir = function(dir, rmSelf) {
@@ -31,11 +30,8 @@ describe('Preprocessor', function() {
         p.collect()
       it('Number of references', function() {
         const map = p._refManager._ref
-<<<<<<< HEAD
         assert.equal(map.size,6)
-=======
-        assert.equal(map.size,4)
->>>>>>> bc54f0927795390b417e84e628913b6a3ed7f8af
+
       });
       it('List of references', function() {
         
@@ -45,7 +41,7 @@ describe('Preprocessor', function() {
         assert.equal(ref.content, "Testref1")
         assert.equal(ref.filePath, folderPath + "ref.md")
 
-        ref = map.get("ref version2")
+        ref = map.get("ref2")
         assert.equal(ref.content.trim(), "Testref2")
         assert.isAbove(ref.content.length, "Testref2".length)
         assert.equal(ref.content.search("Testref2"), 0)
@@ -55,15 +51,8 @@ describe('Preprocessor', function() {
         assert.isAbove(ref.content.length, "Testref3".length)
         assert.isAbove(ref.content.search("Testref3"), 0)
 
-<<<<<<< HEAD
         ref = map.get("ref2.New collection.summary")
-        console.log(map)
         assert.equal(ref.content.trim(), "new Collection")
-=======
-        ref = map.get("IRef")
-        assert.isAbove(ref.content.search("Test IRef"), 0)
-
->>>>>>> bc54f0927795390b417e84e628913b6a3ed7f8af
       });
     });
 
