@@ -1,6 +1,6 @@
 {
   "name": "@4dsas/doc_preprocessing",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "description": "Preprocess 4D doc to be built by docusaurus",
   "main": "preprocessing.js",
   "scripts": {
