@@ -15,3 +15,5 @@ Testref3
 
 <!-- REF ref2.New collection.summary -->new Collection
 <!-- END REF -->
+<!-- REF #commands.Collection.entries() -->new Collection
+<!-- END REF -->

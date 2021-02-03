@@ -30,7 +30,7 @@ describe('Preprocessor', function() {
         p.collect()
       it('Number of references', function() {
         const map = p._refManager._ref
-        assert.equal(map.size,6)
+        assert.equal(map.size,7)
 
       });
       it('List of references', function() {
@@ -87,4 +87,19 @@ describe('Preprocessor', function() {
             }
       });
     });
+
+    describe('Syntax', function() {
+        const folderPath = "./test/Resources/Test_Ref/"    
+
+        var p = new preproc.Preprocessing(folderPath, "")
+        p.collect()
+        it('Check syntax', function() {
+            let c = p.getSyntaxObject()
+            assert.equal(c["commands"]["Collection"]["entries()"], "new Collection")
+            assert.equal(c["ref2"], undefined)
+        });
+
+    });
+
+
   });
