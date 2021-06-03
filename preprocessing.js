@@ -15,6 +15,7 @@ function getDirectories(path) {
 function write(inPath, newContent) {
     fs.promises.mkdir(path.dirname(inPath), {recursive: true}).then(x => fs.promises.writeFile(inPath, newContent))
 }
+let watch = args.watch !== undefined
 
 if(args.path) {
     console.time("Preprocessing")
@@ -29,13 +30,14 @@ if(args.path) {
         const folders = getDirectories(startPath)
         folders.forEach(element => {
             var preprocessor = new preproc.Preprocessing(startPath + '/' + element + '/', output + '/' + element + '/', config)
+            preprocessor.Watch = watch
             if(output == undefined) {
                 preprocessor.collect()
             } else {
                 preprocessor.run()
             }
 
-            if(args.syntax != undefined)
+            if(args.syntax != undefined && !watch)
             {
                 let c = preprocessor.getSyntaxObject()
                 var dir = typeof(args.syntax) === "string" ? args.syntax.replace('*', element): ""
@@ -46,6 +48,7 @@ if(args.path) {
     else
     {
         var preprocessor = new preproc.Preprocessing(args.path, output, config)
+        preprocessor.Watch = watch
 
         if(output == undefined) {
             preprocessor.collect()
@@ -53,7 +56,7 @@ if(args.path) {
             preprocessor.run()
         }
 
-        if(args.syntax)
+        if(args.syntax && !watch)
         {
             let c = preprocessor.getSyntaxObject()
             var dir = typeof(args.syntax) === "string" ? args.syntax: ""

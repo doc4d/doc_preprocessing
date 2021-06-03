@@ -9,7 +9,8 @@
   "author": "Guillaume kotulski <guillaume.kotulski@4d.com>",
   "license": "MIT",
   "dependencies": {
-    "yargs": "^15.3.1"
+    "chokidar": "^3.5.1",
+    "yargs": "^17.0.1"
   },
   "repository": {
     "type": "git",
@@ -31,7 +32,7 @@
     "lib": "lib"
   },
   "devDependencies": {
-    "chai": "^4.2.0",
-    "mocha": "^7.1.2"
+    "chai": "^4.3.4",
+    "mocha": "^8.4.0"
   }
 }

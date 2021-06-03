@@ -13,7 +13,7 @@ Testref3
 <!-- REF ref2 b -->Testref2b
 <!-- END REF -->
 
-<!-- REF ref2.New collection.summary -->new Collection
+<!-- REF ref2.New collection.summary -->new Collection2
 <!-- END REF -->
 <!-- REF #commands.Collection.entries() -->new Collection
 <!-- END REF -->

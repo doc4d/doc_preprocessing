@@ -52,7 +52,7 @@ describe('Preprocessor', function() {
         assert.isAbove(ref.content.search("Testref3"), 0)
 
         ref = map.get("ref2.New collection.summary")
-        assert.equal(ref.content.trim(), "new Collection")
+        assert.equal(ref.content.trim(), "new Collection2")
       });
     });
 
