@@ -30,7 +30,18 @@ if(args.path) {
         if(paths.length == 2) {
             const folders = getDirectories(paths[0])
             folders.forEach(element => {
-                var preprocessor = new preproc.Preprocessing(paths[0] + element + paths[1], output + '/' + element + '/', config)
+                let startPath = paths[0]
+                if(startPath[startPath.length -1 ] !== '/')
+                {
+                    startPath+='/'
+                }
+                startPath += element;
+                startPath += paths[1]
+                if(startPath[startPath.length -1 ] !== '/')
+                {
+                    startPath+='/'
+                }
+                var preprocessor = new preproc.Preprocessing(startPath, output + '/' + element + '/', config)
                 preprocessor.Watch = watch
                 if(output == undefined) {
                     preprocessor.collect()
