@@ -19,31 +19,38 @@ let watch = args.watch !== undefined
 
 if(args.path) {
     console.time("Preprocessing")
-    let startPath = args.path
-    let lastChar = startPath[startPath.length - 1]
+    let path = args.path
+    let starIndex = path.indexOf("*")
     let output = args.output
     let config = args.config != undefined ? args.config : "";
 
-    if(lastChar == '*')
+    if(starIndex !== -1)
     {
-        startPath = startPath.substring(0, startPath.length - 1)
-        const folders = getDirectories(startPath)
-        folders.forEach(element => {
-            var preprocessor = new preproc.Preprocessing(startPath + '/' + element + '/', output + '/' + element + '/', config)
-            preprocessor.Watch = watch
-            if(output == undefined) {
-                preprocessor.collect()
-            } else {
-                preprocessor.run()
-            }
+        const paths = path.split("*")
+        if(paths.length == 2) {
+            const folders = getDirectories(paths[0])
+            folders.forEach(element => {
+                var preprocessor = new preproc.Preprocessing(paths[0] + element + paths[1], output + '/' + element + '/', config)
+                preprocessor.Watch = watch
+                if(output == undefined) {
+                    preprocessor.collect()
+                } else {
+                    preprocessor.run()
+                }
+    
+                if(args.syntax != undefined && !watch)
+                {
+                    let c = preprocessor.getSyntaxObject()
+                    var dir = typeof(args.syntax) === "string" ? args.syntax.replace('*', element): ""
+                    write(dir + "syntax" + element.toUpperCase() + ".json", JSON.stringify(c, null, "\t"))
+                }
+            });
+        }
+        else
+        {
+            log.show(log.MESSAGE.ERROR, "Too many *, only one is supported")
+        }
 
-            if(args.syntax != undefined && !watch)
-            {
-                let c = preprocessor.getSyntaxObject()
-                var dir = typeof(args.syntax) === "string" ? args.syntax.replace('*', element): ""
-                write(dir + "syntax" + element.toUpperCase() + ".json", JSON.stringify(c, null, "\t"))
-            }
-        });
     }
     else
     {
