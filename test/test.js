@@ -1,4 +1,5 @@
 const preproc = require("../lib/preprocessor")
+const settings = require("../lib/settings")
 var assert = require('chai').assert;
  
 const fs = require('fs');
@@ -26,7 +27,11 @@ var rmDir = function(dir, rmSelf) {
 describe('Preprocessor', function() {
     describe('References', function() {
         const folderPath = "./test/Resources/Test_Ref/"
-        var p = new preproc.Preprocessing(folderPath, ".")
+        let info = new settings.Settings()
+        info.set(settings.SETTINGS_KEY.PATH, folderPath)
+        info.set(settings.SETTINGS_KEY.OUTPUT, ".")
+
+        var p = new preproc.Preprocessing(info)
         p.collect()
       it('Number of references', function() {
         const map = p._refManager._ref
@@ -62,7 +67,10 @@ describe('Preprocessor', function() {
         if(fs.existsSync(dest))
             rmDir(dest);
 
-        var p = new preproc.Preprocessing(folderPath, dest)
+        let info = new settings.Settings()
+        info.set(settings.SETTINGS_KEY.PATH, folderPath)
+        info.set(settings.SETTINGS_KEY.OUTPUT, dest)
+        var p = new preproc.Preprocessing(info)
         p.run()
 
         it('Files consistency', function() {
@@ -90,8 +98,10 @@ describe('Preprocessor', function() {
 
     describe('Syntax', function() {
         const folderPath = "./test/Resources/Test_Ref/"    
-
-        var p = new preproc.Preprocessing(folderPath, "")
+        let info = new settings.Settings()
+        info.set(settings.SETTINGS_KEY.PATH, folderPath)
+        info.set(settings.SETTINGS_KEY.OUTPUT, "")
+        var p = new preproc.Preprocessing(info)
         p.collect()
         it('Check syntax', function() {
             let c = p.getSyntaxObject()
