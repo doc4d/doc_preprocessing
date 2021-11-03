@@ -23,7 +23,7 @@ function Preprocess(inSettings)
 {
     var preprocessor = new preproc.Preprocessing(inSettings)
     preprocessor.run()
-
+    
     if(inSettings.has(settings.SETTINGS_KEY.SYNTAX)) {
         const c = preprocessor.getSyntaxObject()
         write(inSettings.get(settings.SETTINGS_KEY.SYNTAX), JSON.stringify(c, null, "\t"))
@@ -46,13 +46,10 @@ function replaceStarWithFolder(inPaths, inFolder) {
 
 var info = new settings.Settings()
 info.load(args)
+let pathToProcess = info.getString(settings.SETTINGS_KEY.PATH);
 
-if(args.path) {
+if(pathToProcess.length > 0) {
     console.time("Preprocessing")
-    let pathToProcess = info.get(settings.SETTINGS_KEY.PATH)
-    let config = info.has(settings.SETTINGS_KEY.CONFIG) ? info.get(settings.SETTINGS_KEY.CONFIG) : "";
-    info.set(settings.SETTINGS_KEY.CONFIG, config)
-
     if(pathToProcess.indexOf("*") !== -1)
     {
         const paths = pathToProcess.split("*")
