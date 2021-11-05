@@ -9,8 +9,9 @@
   "author": "Guillaume kotulski <guillaume.kotulski@4d.com>",
   "license": "MIT",
   "dependencies": {
-    "chokidar": "^3.5.1",
-    "yargs": "^17.0.1"
+    "chokidar": "^3.5.2",
+    "simple-git": "^2.47.0",
+    "yargs": "^17.2.1"
   },
   "repository": {
     "type": "git",
@@ -33,6 +34,6 @@
   },
   "devDependencies": {
     "chai": "^4.3.4",
-    "mocha": "^8.4.0"
+    "mocha": "^9.1.3"
   }
 }

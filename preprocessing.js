@@ -8,7 +8,6 @@ const log = require('./lib/log')
 const path = require('path')
 const fs = require('fs')
 
-
 function getDirectories(path) {
     return fs.readdirSync(path).filter(function (file) {
       return fs.statSync(path+'/'+file).isDirectory();
@@ -20,14 +19,14 @@ function write(inPath, newContent) {
 }
 
 function Preprocess(inSettings)
-{
+{   
     var preprocessor = new preproc.Preprocessing(inSettings)
-    preprocessor.run()
-    
-    if(inSettings.has(settings.SETTINGS_KEY.SYNTAX)) {
-        const c = preprocessor.getSyntaxObject()
-        write(inSettings.get(settings.SETTINGS_KEY.SYNTAX), JSON.stringify(c, null, "\t"))
-    }
+    return preprocessor.run().then( () => {
+        if(inSettings.getString(settings.SETTINGS_KEY.SYNTAX).length > 0) {
+            const c = preprocessor.getSyntaxObject()
+            write(inSettings.get(settings.SETTINGS_KEY.SYNTAX), JSON.stringify(c, null, "\t"))
+        }
+    })
 }
 
 function replaceStarWithFolder(inPaths, inFolder) {
@@ -50,6 +49,7 @@ let pathToProcess = info.getString(settings.SETTINGS_KEY.PATH);
 
 if(pathToProcess.length > 0) {
     console.time("Preprocessing")
+    let preprocess = null
     if(pathToProcess.indexOf("*") !== -1)
     {
         const paths = pathToProcess.split("*")
@@ -65,7 +65,7 @@ if(pathToProcess.length > 0) {
                 i.set(settings.SETTINGS_KEY.PATH, startPath)
                 i.set(settings.SETTINGS_KEY.SYNTAX, syntaxOutput)
 
-                Preprocess(i)
+                preprocess = Preprocess(i)
             });
         }
         else {
@@ -77,11 +77,12 @@ if(pathToProcess.length > 0) {
         const syntaxOutput = info.getString(settings.SETTINGS_KEY.SYNTAX, "syntaxEN.json")
         info.set(settings.SETTINGS_KEY.SYNTAX, syntaxOutput)
 
-        Preprocess(info)
+        preprocess = Preprocess(info)
     }
-    console.timeEnd("Preprocessing")
+    preprocess.then(() => {
+        console.timeEnd("Preprocessing")
+    })
 }
-
 
 
 exports.Preprocessing = preproc.Preprocessing
