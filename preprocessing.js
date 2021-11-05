@@ -48,40 +48,53 @@ info.load(args)
 let pathToProcess = info.getString(settings.SETTINGS_KEY.PATH);
 
 if(pathToProcess.length > 0) {
-    console.time("Preprocessing")
-    let preprocess = null
-    if(pathToProcess.indexOf("*") !== -1)
-    {
-        const paths = pathToProcess.split("*")
-        rootPath = paths[0]
-        if(paths.length == 2) {
-            const folders = getDirectories(rootPath)
-            folders.forEach(element => {
-                var i = info.clone()
-                const startPath = replaceStarWithFolder(paths, element)
-                const syntaxOutput = i.getString(settings.SETTINGS_KEY.SYNTAX, "syntax" + element.toUpperCase() + ".json")
-                const outputPath = i.getString(settings.SETTINGS_KEY.OUTPUT, '/' + element + '/')
-                i.set(settings.SETTINGS_KEY.OUTPUT, outputPath)
-                i.set(settings.SETTINGS_KEY.PATH, startPath)
-                i.set(settings.SETTINGS_KEY.SYNTAX, syntaxOutput)
 
-                preprocess = Preprocess(i)
-            });
+    async function run(info) {
+        if(pathToProcess.indexOf("*") !== -1) {
+            const paths = pathToProcess.split("*")
+            rootPath = paths[0]
+            if(paths.length == 2) {
+
+                function preprocessMultipleFolders(inRootPath) {
+                    return new Promise((resolve) => {
+                        let listPromises = []
+                        const folders = getDirectories(inRootPath)
+                        for (const folder of folders) {
+                            var i = info.clone()
+                            const startPath = replaceStarWithFolder(paths, folder)
+                            const syntaxOutput = i.getString(settings.SETTINGS_KEY.SYNTAX, "syntax" + folder.toUpperCase() + ".json")
+                            const outputPath = i.getString(settings.SETTINGS_KEY.OUTPUT, '/' + folder + '/')
+                            i.set(settings.SETTINGS_KEY.OUTPUT, outputPath)
+                            i.set(settings.SETTINGS_KEY.PATH, startPath)
+                            i.set(settings.SETTINGS_KEY.SYNTAX, syntaxOutput)
+            
+                            listPromises.push(Preprocess(i))
+                        }
+                        Promise.all(listPromises).then(() => {resolve()})
+                    })
+                }
+                await preprocessMultipleFolders(rootPath)
+                
+            }
+            else {
+                log.show(log.MESSAGE.ERROR, "Too many *, only one is supported")
+            }
+    
         }
         else {
-            log.show(log.MESSAGE.ERROR, "Too many *, only one is supported")
+            const syntaxOutput = info.getString(settings.SETTINGS_KEY.SYNTAX, "syntaxEN.json")
+            info.set(settings.SETTINGS_KEY.SYNTAX, syntaxOutput)
+    
+            await Preprocess(info)
         }
-
     }
-    else {
-        const syntaxOutput = info.getString(settings.SETTINGS_KEY.SYNTAX, "syntaxEN.json")
-        info.set(settings.SETTINGS_KEY.SYNTAX, syntaxOutput)
 
-        preprocess = Preprocess(info)
-    }
-    preprocess.then(() => {
+
+    console.time("Preprocessing")
+    run(info).then(() => {
         console.timeEnd("Preprocessing")
     })
+
 }
 
 
