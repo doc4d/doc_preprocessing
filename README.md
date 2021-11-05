@@ -118,18 +118,26 @@ List of arguments available:
 - syntax: output folder to write a formated JSON of REF *[optional]*
 - build_dependencies: folder to build dependencies *[optional]*
 - watch: watch a folder and all changes will be repercuted to the output folder *[optional]*
+- settings: settings file to load must be a valid JSON *[optional]*
+- settings-type: load a specific section *[optional]*
 
-A dependency can be loaded
+A dependency can be loaded via git
 ```json
     "dependencies":[
       {
-        "name":"orda", //name of the folder
-        "branch":"main", //branch to clone
-        "url":"git:https://github.com/doc4d/orda.git" //url
-        // can be a file "url":"file:../orda/" if so the build_dependencies will not be used
+        "name":"orda",
+        "branch":"main",
+        "url":"git:https://github.com/doc4d/orda.git" 
       }
 ```
-
+or can be loaded in local:
+```json
+    "dependencies":[
+      {
+        "name":"orda",
+        "url":"file:../../orda/" 
+      }
+```
 
 If a file namaed `.doc_preprocessing.json` exists it will be loaded. The section `default` is taken first, can be overloaded by the other sections if selected.
 
