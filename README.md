@@ -102,4 +102,83 @@ Moreover all the markdown comments will be cleaned up if they are not recognised
 
 A log message is displayed for any error found.
 
-The program will only search inside ".mk" files, the other files are untouched or copied to the new destination depending on their last modification date.
+The program will only search inside ".md" files, the other files are untouched or copied to the new destination depending on their last modification date.
+
+The *watch* system works the same way but if a `REF` is changed all files including this `REF` will be altered.
+
+
+## Settings
+
+
+List of arguments available:
+
+- path: where the folder to process is located *[obligatory]*
+- output: the folder to output all processed files *[optional]*
+- config: add other Ref from a file *[optional]*
+- syntax: output folder to write a formated JSON of REF *[optional]*
+- build_dependencies: folder to build dependencies *[optional]*
+- watch: watch a folder and all changes will be repercuted to the output folder *[optional]*
+
+A dependency can be loaded
+```json
+    "dependencies":[
+      {
+        "name":"orda", //name of the folder
+        "branch":"main", //branch to clone
+        "url":"git:https://github.com/doc4d/orda.git" //url
+        // can be a file "url":"file:../orda/" if so the build_dependencies will not be used
+      }
+```
+
+
+If a file namaed `.doc_preprocessing.json` exists it will be loaded. The section `default` is taken first, can be overloaded by the other sections if selected.
+
+
+```json
+{
+  "default": {
+    "path":"../docs/",
+    "output":"",
+    "config":"../docs/preprocessing.conf",
+    "build_dependencies":".doc_preprocessing_build/",
+    "dependencies":[
+      {
+        "name":"orda",
+        "branch":"main",
+        "url":"git:https://github.com/doc4d/orda.git"
+      }
+    ]
+  },
+  "build":{
+    "output":"../docsPostProcessed/"
+  },
+  "start_watch":{
+    "output":"../docsPostProcessed/",
+    "watch":true
+  },
+  "syntax_4d":{
+    "path":"../docs/API/",
+    "syntax":"./syntax/4D/"
+  },
+  "syntax_4d_translate":{
+    "path":"translated_docs/*/API/",
+    "syntax":"./syntax/4D/"
+  },
+  "syntax_vp":{
+    "path":"../docs/ViewPro/",
+    "syntax":"./syntax/ViewPro/",
+    "config":""
+  },
+  "syntax_vp_translate":{
+    "path":"translated_docs/*/ViewPro/",
+    "syntax":"./syntax/ViewPro/",
+    "config":""
+  }
+}
+```
+
+### Example
+
+`doc_preprocess --settings-type='syntax_4d'` loads `default` and `syntax_4d`. Can be overloaded by adding arguments.
+
+`doc_preprocess --settings-type='syntax_4d' --path=../../docs` will change the path of docs
