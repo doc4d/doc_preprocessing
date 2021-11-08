@@ -119,7 +119,9 @@ List of arguments available:
 - build_dependencies: folder to build dependencies *[optional]*
 - watch: watch a folder and all changes will be repercuted to the output folder *[optional]*
 - settings: settings file to load must be a valid JSON *[optional]*
-- settings-type: load a specific section *[optional]*
+- settings_type: load a specific section *[optional]*
+- args_dependencies: set arguments to be used by the dependencies *[optional]*
+- list_args: Object used to pass values between dependencies. Ex {"language": "en"} in the dependency all %language% will eb replaced by "en" *[optional]*
 
 A dependency can be loaded via git
 ```json

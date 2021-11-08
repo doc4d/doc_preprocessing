@@ -67,6 +67,7 @@ if(pathToProcess.length > 0) {
                             i.set(settings.SETTINGS_KEY.OUTPUT, outputPath)
                             i.set(settings.SETTINGS_KEY.PATH, startPath)
                             i.set(settings.SETTINGS_KEY.SYNTAX, syntaxOutput)
+                            i.set(settings.SETTINGS_KEY.LIST_ARGS, {"language":folder})
             
                             listPromises.push(Preprocess(i))
                         }
