@@ -146,44 +146,59 @@ If a file namaed `.doc_preprocessing.json` exists it will be loaded. The section
 
 ```json
 {
-  "default": {
-    "path":"../docs/",
-    "output":"",
-    "config":"../docs/preprocessing.conf",
-    "build_dependencies":".doc_preprocessing_build/",
-    "dependencies":[
-      {
-        "name":"orda",
-        "branch":"main",
-        "url":"git:https://github.com/doc4d/orda.git"
-      }
-    ]
-  },
-  "build":{
-    "output":"../docsPostProcessed/"
-  },
-  "start_watch":{
-    "output":"../docsPostProcessed/",
-    "watch":true
-  },
-  "syntax_4d":{
-    "path":"../docs/API/",
-    "syntax":"./syntax/4D/"
-  },
-  "syntax_4d_translate":{
-    "path":"translated_docs/*/API/",
-    "syntax":"./syntax/4D/"
-  },
-  "syntax_vp":{
-    "path":"../docs/ViewPro/",
-    "syntax":"./syntax/ViewPro/",
-    "config":""
-  },
-  "syntax_vp_translate":{
-    "path":"translated_docs/*/ViewPro/",
-    "syntax":"./syntax/ViewPro/",
-    "config":""
-  }
+    "default": 
+    {
+        "path":"../docs/",
+        "config":"../docs/preprocessing.conf",
+        "output":"",
+        "syntax":"",
+        "build_dependencies":".doc_preprocessing_build/",
+        "dependencies":[
+            {
+                "name":"orda2",
+                "url":"git:https://github.com/doc4d/orda.git",
+                "branch": "main"
+            }
+        ]
+    },
+    "build": {
+        "output":"../docs/"
+    },
+    "build_translate": {
+        "path":"translated_docs/*",
+        "output":"translated_docs/",
+        "args_dependencies":{
+            "settings_type": "translation"
+        }
+    },
+    "start_watch" : {
+        "watch":true,
+        "output":"../docsPostProcessed/"
+    },
+    "syntax4D": {
+        "path":"../docs/API/",
+        "syntax":"./syntax/4D/"
+    },
+    "syntax4D_translate": {
+        "path":"translated_docs/*/API/",
+        "args_dependencies":{
+            "settings_type": "translation"
+        },
+        "syntax":"./syntax/4D/"
+    },
+    "syntaxViewPro": {
+        "path":"../docs/ViewPro/",
+        "syntax":"./syntax/ViewPro/",
+        "config":""
+    },
+    "syntaxViewPro_translate": {
+        "path":"translated_docs/*/ViewPro/",
+        "syntax":"./syntax/ViewPro/",
+        "config":"",
+        "args_dependencies":{
+            "settings_type": "translation"
+        }
+    }
 }
 ```
 
