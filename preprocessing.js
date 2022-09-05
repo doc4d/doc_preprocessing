@@ -4,7 +4,6 @@ const preproc = require("./lib/preprocessor")
 const settings = require("./lib/settings")
 const yargs = require('yargs');
 const args = yargs.argv
-const log = require('./lib/log')
 const path = require('path')
 const fs = require('fs')
 const glob = require("glob");
@@ -14,13 +13,21 @@ function write(inPath, newContent) {
     fs.promises.mkdir(path.dirname(inPath), {recursive: true}).then(x => fs.promises.writeFile(inPath, newContent))
 }
 
+function replaceLanguage(inContent, inLanguage) {
+    inContent = inContent.replace(/%[A-Z]*%/g, function(v) { return inLanguage.toUpperCase(); })
+    inContent = inContent.replace(/%[a-zA-Z]*%/g, function(v) { return inLanguage })
+    return inContent;
+}
+
 function Preprocess(inSettings)
 {   
     let preprocessor = new preproc.Preprocessing(inSettings)
     return preprocessor.run().then( () => {
-        if(inSettings.getString(settings.SETTINGS_KEY.SYNTAX).length > 0) {
+        const syntaxOutput = inSettings.getString(settings.SETTINGS_KEY.SYNTAX_OUTPUT)
+        if(syntaxOutput.length > 0) {
             const c = preprocessor.getSyntaxObject()
-            write(inSettings.get(settings.SETTINGS_KEY.SYNTAX), JSON.stringify(c, null, "\t"))
+            console.log(`Write to ${syntaxOutput}`)
+            write(syntaxOutput, JSON.stringify(c, null, inSettings.getBoolean(settings.SETTINGS_KEY.SYNTAX_PRETTY) ? "\t" : ""))
         }
     })
 }
@@ -38,16 +45,16 @@ function preprocessMultipleFolders(inTargetPath, info) {
         if(listLanguages.length > 0)
         {
             for(let language of listLanguages) {
-                let targetPath = inTargetPath.replace(/%[a-zA-Z]*%/g, language)
+                let targetPath = replaceLanguage(inTargetPath, language)
     
                 glob(targetPath, (error, folders)=> {
                     for (const folder of folders) {
                         let i = info.clone()
-                        const syntaxOutput = i.getString(settings.SETTINGS_KEY.SYNTAX) + "syntax" + language.toUpperCase() + ".json"
+                        const syntaxOutput = i.getString(settings.SETTINGS_KEY.SYNTAX_OUTPUT)
                         const outputPath = path.join(i.getString(settings.SETTINGS_KEY.OUTPUT), folder) + path.sep
                         i.set(settings.SETTINGS_KEY.OUTPUT, outputPath)
                         i.set(settings.SETTINGS_KEY.PATH, folder + path.sep)
-                        i.set(settings.SETTINGS_KEY.SYNTAX, path.join(outputPath, syntaxOutput))
+                        i.set(settings.SETTINGS_KEY.SYNTAX_OUTPUT, replaceLanguage(syntaxOutput, language))
                         i.set(settings.SETTINGS_KEY.LIST_ARGS, {"language":language})
             
                         listPromises.push(Preprocess(i))
@@ -66,8 +73,8 @@ function preprocessMultipleFolders(inTargetPath, info) {
                     const outputPath = path.join(i.getString(settings.SETTINGS_KEY.OUTPUT), folder) + path.sep
                     i.set(settings.SETTINGS_KEY.OUTPUT, outputPath)
                     i.set(settings.SETTINGS_KEY.PATH, folder + path.sep)
-                    const syntaxOutput = i.getString(settings.SETTINGS_KEY.SYNTAX) + "syntax" + "EN" + ".json";
-                    i.set(settings.SETTINGS_KEY.SYNTAX, path.join(outputPath, syntaxOutput))
+                    const syntaxOutput = i.getString(settings.SETTINGS_KEY.SYNTAX_OUTPUT);
+                    i.set(settings.SETTINGS_KEY.SYNTAX_OUTPUT, syntaxOutput)
 
                     listPromises.push(Preprocess(i))
                 }
