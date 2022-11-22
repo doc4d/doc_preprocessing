@@ -1,5 +1,6 @@
 const preproc = require("../lib/preprocessor")
 const settings = require("../lib/settings")
+const path = require("path")
 var assert = require('chai').assert;
  
 const fs = require('fs');
@@ -26,7 +27,7 @@ var rmDir = function(dir, rmSelf) {
 
 describe('Preprocessor', function() {
     describe('References', function() {
-        const folderPath = "./test/Resources/Test_Ref/"
+        const folderPath = "test/Resources/Test_Ref/"
         let info = new settings.Settings()
         info.set(settings.SETTINGS_KEY.PATH, folderPath)
         info.set(settings.SETTINGS_KEY.OUTPUT, ".")
@@ -44,7 +45,7 @@ describe('Preprocessor', function() {
         let ref = map.get("ref1")
         assert.equal(ref.content.trim(), "Testref1")
         assert.equal(ref.content, "Testref1")
-        assert.equal(ref.filePath, folderPath + "ref.md")
+        assert.equal(ref.filePath, path.join(folderPath,"ref.md"))
 
         ref = map.get("ref2")
         assert.equal(ref.content.trim(), "Testref2")

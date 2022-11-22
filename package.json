@@ -1,6 +1,6 @@
 {
   "name": "@4dsas/doc_preprocessing",
-  "version": "1.0.17",
+  "version": "1.1.0",
   "description": "Preprocess 4D doc to be built by docusaurus",
   "main": "preprocessing.js",
   "scripts": {
@@ -10,7 +10,7 @@
   "license": "MIT",
   "dependencies": {
     "chokidar": "^3.5.2",
-    "simple-git": "^2.47.0",
+    "simple-git": "^3.15.0",
     "yargs": "^17.2.1"
   },
   "repository": {
@@ -33,8 +33,8 @@
     "lib": "lib"
   },
   "devDependencies": {
-    "chai": "^4.3.4",
-    "mocha": "^9.1.3",
-    "glob": "^8.0.3"
+    "chai": "^4.3.7",
+    "glob": "^8.0.3",
+    "mocha": "^9.1.3"
   }
 }

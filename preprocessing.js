@@ -49,11 +49,12 @@ function preprocessMultipleFolders(inTargetPath, info) {
     
                 glob(targetPath, (error, folders)=> {
                     for (const folder of folders) {
+
                         let i = info.clone()
                         const syntaxOutput = i.getString(settings.SETTINGS_KEY.SYNTAX_OUTPUT)
-                        const outputPath = path.join(i.getString(settings.SETTINGS_KEY.OUTPUT), folder) + path.sep
+                        const outputPath = path.join(i.getString(settings.SETTINGS_KEY.OUTPUT), folder)
                         i.set(settings.SETTINGS_KEY.OUTPUT, outputPath)
-                        i.set(settings.SETTINGS_KEY.PATH, folder + path.sep)
+                        i.set(settings.SETTINGS_KEY.PATH, folder)
                         i.set(settings.SETTINGS_KEY.SYNTAX_OUTPUT, replaceLanguage(syntaxOutput, language))
                         i.set(settings.SETTINGS_KEY.LIST_ARGS, {"language":language})
             
@@ -69,10 +70,9 @@ function preprocessMultipleFolders(inTargetPath, info) {
 
                 for(let folder of folders) {
                     let i = info.clone()
-
-                    const outputPath = path.join(i.getString(settings.SETTINGS_KEY.OUTPUT), folder) + path.sep
+                    const outputPath = path.join(i.getString(settings.SETTINGS_KEY.OUTPUT), folder)
                     i.set(settings.SETTINGS_KEY.OUTPUT, outputPath)
-                    i.set(settings.SETTINGS_KEY.PATH, folder + path.sep)
+                    i.set(settings.SETTINGS_KEY.PATH, folder)
                     const syntaxOutput = i.getString(settings.SETTINGS_KEY.SYNTAX_OUTPUT);
                     i.set(settings.SETTINGS_KEY.SYNTAX_OUTPUT, syntaxOutput)
 
