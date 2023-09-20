@@ -57,6 +57,12 @@ function preprocessMultipleFolders(inTargetPath, info) {
                         i.set(settings.SETTINGS_KEY.PATH, folder)
                         i.set(settings.SETTINGS_KEY.SYNTAX_OUTPUT, replaceLanguage(syntaxOutput, language))
                         i.set(settings.SETTINGS_KEY.LIST_ARGS, {"language":language})
+
+                        let listExclusions = i.getArray(settings.SETTINGS_KEY.EXCLUDE_LIST)
+                        if(listExclusions) {
+                            listExclusions.map(x => replaceLanguage(x, language))
+                            i.set(settings.SETTINGS_KEY.EXCLUDE_LIST, listExclusions)
+                        }
             
                         listPromises.push(Preprocess(i))
                     }

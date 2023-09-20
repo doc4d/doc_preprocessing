@@ -122,6 +122,7 @@ List of arguments available:
 - settings_type: load a specific section *[optional]*
 - args_dependencies: set arguments to be used by the dependencies *[optional]*
 - list_args: Object used to pass values between dependencies. Ex {"language": "en"} in the dependency all %language% will eb replaced by "en" *[optional]*
+- exclude_list: Excludes a list of folder *[optional]*
 
 A dependency can be loaded via git
 ```json
