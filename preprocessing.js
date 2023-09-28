@@ -93,6 +93,7 @@ function preprocessMultipleFolders(inTargetPath, info) {
 
 const info = new settings.Settings()
 info.load(args)
+
 let pathToProcess = info.getString(settings.SETTINGS_KEY.PATH);
 if(pathToProcess.length > 0) {
 
@@ -100,12 +101,9 @@ if(pathToProcess.length > 0) {
         await preprocessMultipleFolders(pathToProcess, info)
     }
 
-
     console.time("Preprocessing")
     run(info).then(() => {
         console.timeEnd("Preprocessing")
     })
 }
 
-
-exports.Preprocessing = preproc.Preprocessing
