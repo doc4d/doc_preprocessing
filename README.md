@@ -102,7 +102,7 @@ Moreover all the markdown comments will be cleaned up if they are not recognised
 
 A log message is displayed for any error found.
 
-The program will only search inside ".md" files, the other files are untouched or copied to the new destination depending on their last modification date.
+The program will only search inside ".md" or ".mdx" files, the other files are untouched or copied to the new destination depending on their last modification date.
 
 The *watch* system works the same way but if a `REF` is changed all files including this `REF` will be altered.
 
