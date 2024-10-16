@@ -2,15 +2,15 @@ const preproc = require("../lib/preprocessor")
 const settings = require("../lib/settings")
 const path = require("path")
 var assert = require('chai').assert;
- 
+
 const fs = require('fs');
-var rmDir = function(dir, rmSelf) {
+var rmDir = function (dir, rmSelf) {
     var files;
     rmSelf = (rmSelf === undefined) ? true : rmSelf;
     dir = dir + "/";
     try { files = fs.readdirSync(dir); } catch (e) { console.log("!Oops, directory not exist."); return; }
     if (files.length > 0) {
-        files.forEach(function(x, i) {
+        files.forEach(function (x, i) {
             if (fs.statSync(dir + x).isDirectory()) {
                 rmDir(dir + x);
             } else {
@@ -25,8 +25,8 @@ var rmDir = function(dir, rmSelf) {
 }
 
 
-describe('Preprocessor', function() {
-    describe('References', function() {
+describe('Preprocessor', function () {
+    describe('References', function () {
         const folderPath = "test/Resources/Test_Ref/"
         let info = new settings.Settings()
         info.set(settings.SETTINGS_KEY.PATH, folderPath)
@@ -34,38 +34,38 @@ describe('Preprocessor', function() {
 
         var p = new preproc.Preprocessing(info)
         p.collect()
-      it('Number of references', function() {
-        const map = p._refManager._ref
-        assert.equal(map.size,7)
+        it('Number of references', function () {
+            const map = p._refManager._ref
+            assert.equal(map.size, 7)
 
-      });
-      it('List of references', function() {
-        
-        const map = p._refManager._ref
-        let ref = map.get("ref1")
-        assert.equal(ref.content.trim(), "Testref1")
-        assert.equal(ref.content, "Testref1")
-        assert.equal(ref.filePath, path.join(folderPath,"ref.md"))
+        });
+        it('List of references', function () {
 
-        ref = map.get("ref2")
-        assert.equal(ref.content.trim(), "Testref2")
-        assert.isAbove(ref.content.length, "Testref2".length)
-        assert.equal(ref.content.search("Testref2"), 0)
+            const map = p._refManager._ref
+            let ref = map.get("ref1")
+            assert.equal(ref.content.trim(), "Testref1")
+            assert.equal(ref.content, "Testref1")
+            assert.equal(ref.filePath, path.join(folderPath, "ref.md"))
 
-        ref = map.get("ref3")
-        assert.equal(ref.content.trim(), "Testref3")
-        assert.isAbove(ref.content.length, "Testref3".length)
-        assert.isAbove(ref.content.search("Testref3"), 0)
+            ref = map.get("ref2")
+            assert.equal(ref.content.trim(), "Testref2")
+            assert.isAbove(ref.content.length, "Testref2".length)
+            assert.equal(ref.content.search("Testref2"), 0)
 
-        ref = map.get("ref2.New collection.summary")
-        assert.equal(ref.content.trim(), "new Collection2")
-      });
+            ref = map.get("ref3")
+            assert.equal(ref.content.trim(), "Testref3")
+            assert.isAbove(ref.content.length, "Testref3".length)
+            assert.isAbove(ref.content.search("Testref3"), 0)
+
+            ref = map.get("ref2.New collection.summary")
+            assert.equal(ref.content.trim(), "new Collection2")
+        });
     });
 
-    describe('After post process', function() {
+    describe('After post process', function () {
         const folderPath = "./test/Resources/"
         const dest = "./test/OUTPUT/"
-        if(fs.existsSync(dest))
+        if (fs.existsSync(dest))
             rmDir(dest);
 
         let info = new settings.Settings()
@@ -74,37 +74,37 @@ describe('Preprocessor', function() {
         var p = new preproc.Preprocessing(info)
         p.run()
 
-        it('Files consistency', function() {
+        it('Files consistency', function () {
             var bi = 0
             fs.readdirSync(folderPath).forEach(file => {
                 bi++
-              });
-              var ai = 0
-              fs.readdirSync(dest).forEach(file => {
-                  ai++
-                });
+            });
+            var ai = 0
+            fs.readdirSync(dest).forEach(file => {
+                ai++
+            });
             assert.notEqual(ai, 0)
             assert.equal(bi, ai)
         });
 
-        it('Check include', function() {
+        it('Check include', function () {
             const content = fs.readFileSync(dest + "Test_Include/include.md")
             const map = p._refManager._ref
 
-            for(var [key, value] in map) {
+            for (var [key, value] in map) {
                 assert.notEqual(content.search(value.content), -1)
             }
-      });
+        });
     });
 
-    describe('Syntax', function() {
-        const folderPath = "./test/Resources/Test_Ref/"    
+    describe('Syntax', function () {
+        const folderPath = "./test/Resources/Test_Ref/"
         let info = new settings.Settings()
         info.set(settings.SETTINGS_KEY.PATH, folderPath)
         info.set(settings.SETTINGS_KEY.OUTPUT, "")
         var p = new preproc.Preprocessing(info)
         p.collect()
-        it('Check syntax', function() {
+        it('Check syntax', function () {
             let c = p.getSyntaxObject()
             assert.equal(c["commands"]["Collection"]["entries()"], "new Collection")
             assert.equal(c["ref2"], undefined)
@@ -112,5 +112,41 @@ describe('Preprocessor', function() {
 
     });
 
+    describe('Syntax array', async function () {
+        const folderPath = "./test/Resources/Test_array/"
+        let info = new settings.Settings()
+        info.set(settings.SETTINGS_KEY.PATH, folderPath)
+        info.set(settings.SETTINGS_KEY.OUTPUT, "")
+        const p = new preproc.Preprocessing(info)
+        await p.collect()
+        const syntaxObject = p.getSyntaxObject()
+        const dest = "./test/OUTPUT_SYNTAX/Syntax.json"
+        fs.mkdirSync(path.parse(dest).dir, {recursive:true})
+        if (fs.existsSync(dest))
+            fs.rmSync(dest);
+        console.log(syntaxObject)
+        fs.writeFileSync(dest, JSON.stringify(syntaxObject))
 
-  });
+        it('Check syntax', function () {
+            assert.equal(syntaxObject != undefined, true)
+            for (const [key, value] of Object.entries(syntaxObject)) {
+                for (const [functionName, info] of Object.entries(value)) {
+                    assert.equal(info["Syntax"].startsWith("**"), true, `${functionName} has no valid Syntax`)
+                }
+            }
+        });
+
+        it('Check params', function () {
+            for (const [key, value] of Object.entries(syntaxObject)) {
+                for (const [functionName, info] of Object.entries(value)) {
+                    if (Object.hasOwn("Params")) {
+                        for (const param of info["Params"]) {
+                            const hasAnArrow = param[2].includes("<-") || param[2].includes("->") || param[2].includes("<->")
+                            assert.equal(hasAnArrow, true, `${functionName} has no valid arrow: ${param[2]}`)
+                        }
+                    }
+                }
+            }
+        });
+    });
+});
