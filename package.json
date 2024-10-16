@@ -17,6 +17,11 @@
     "type": "git",
     "url": "git+https://github.com/doc4d/doc_preprocessing.git"
   },
+  "files": [
+    "./lib/**/*",
+    "./preprocessing.js",
+    "!test"
+  ],
   "bin": {
     "doc_preprocess": "./preprocessing.js"
   },
