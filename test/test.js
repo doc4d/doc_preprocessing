@@ -124,7 +124,7 @@ describe('Preprocessor', function () {
         fs.mkdirSync(path.parse(dest).dir, {recursive:true})
         if (fs.existsSync(dest))
             fs.rmSync(dest);
-        console.log(syntaxObject)
+
         fs.writeFileSync(dest, JSON.stringify(syntaxObject))
 
         it('Check syntax', function () {
@@ -132,6 +132,7 @@ describe('Preprocessor', function () {
             for (const [key, value] of Object.entries(syntaxObject)) {
                 for (const [functionName, info] of Object.entries(value)) {
                     assert.equal(info["Syntax"].startsWith("**"), true, `${functionName} has no valid Syntax`)
+                    assert.equal(info["Syntax"].includes("\\{"), false, `${functionName} contains \\{`)
                 }
             }
         });
@@ -139,14 +140,17 @@ describe('Preprocessor', function () {
         it('Check params', function () {
             for (const [key, value] of Object.entries(syntaxObject)) {
                 for (const [functionName, info] of Object.entries(value)) {
-                    if (Object.hasOwn("Params")) {
+                    if (Object.hasOwn(info, "Params")) {
                         for (const param of info["Params"]) {
-                            const hasAnArrow = param[2].includes("<-") || param[2].includes("->") || param[2].includes("<->")
-                            assert.equal(hasAnArrow, true, `${functionName} has no valid arrow: ${param[2]}`)
+                            if (param.length == 3){
+                                const hasAnArrow = param[2].includes("<-") || param[2].includes("->") || param[2].includes("<->")
+                                assert.equal(hasAnArrow, true, `${functionName} has no valid arrow: ${param[2]}`)
+                            }
                         }
                     }
                 }
             }
         });
+
     });
 });

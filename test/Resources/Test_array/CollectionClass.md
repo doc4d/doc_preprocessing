@@ -3603,3 +3603,8 @@ If several values are passed, they are inserted all at once, which means that th
 ```
 
 <!-- END REF -->
+
+
+
+
+<!-- REF #collection.multiple().Syntax -->**.countValues**( *value* : any \{; *propertyPath* : Text \} ) : Real<!-- END REF -->
