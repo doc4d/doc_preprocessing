@@ -36,8 +36,7 @@ describe('Preprocessor', function () {
         p.collect()
         it('Number of references', function () {
             const map = p._refManager._ref
-            assert.equal(map.size, 7)
-
+            assert.equal(map.size, 8)
         });
         it('List of references', function () {
 
@@ -135,6 +134,11 @@ describe('Preprocessor', function () {
                     assert.equal(info["Syntax"].includes("\\{"), false, `${functionName} contains \\{`)
                 }
             }
+        });
+
+        it('Check syntax deprecated', function () {
+            assert.equal(syntaxObject != undefined, true)
+            assert.equal(syntaxObject["collection"]["at()"]["deprecated"], true)
         });
 
         it('Check params', function () {
