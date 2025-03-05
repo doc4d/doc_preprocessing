@@ -38,6 +38,9 @@ describe('Preprocessor', function () {
             const map = p._refManager._ref
             assert.equal(map.size, 8)
         });
+        it('Number of errors', function () {
+            assert.equal(p.getErrors().length, 2)
+        });
         it('List of references', function () {
 
             const map = p._refManager._ref
