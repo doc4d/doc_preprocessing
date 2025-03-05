@@ -88,7 +88,7 @@ A collection is initialized with the [`New collection`](../commands/new-collecti
 </details>
 
 <!-- REF #collection.at().Syntax -->**.at**( *index* : Integer ) : any <!-- END REF -->
-
+<!-- IREF #collection.at().deprecated -->
 
 <!-- REF #collection.at().Params -->
 |Parameter|Type||Description|

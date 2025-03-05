@@ -17,3 +17,4 @@ Testref3
 <!-- END REF -->
 <!-- REF #commands.Collection.entries() -->new Collection
 <!-- END REF -->
+A<!-- IREF ref2.deprecated -->B
