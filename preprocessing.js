@@ -6,7 +6,7 @@ const yargs = require('yargs');
 const args = yargs.argv
 const path = require('path')
 const fs = require('fs')
-const {glob} = require("glob");
+const { Glob } = require("glob");
 
 
 function write(inPath, newContent) {
@@ -44,55 +44,52 @@ function preprocessMultipleFolders(inTargetPath, info) {
         if (listLanguages.length > 0) {
             for (let language of listLanguages) {
                 const targetPath = replaceLanguage(inTargetPath, language)
+                const g = new Glob(targetPath, { mark: true })
 
-                glob(targetPath, (error, folders) => {
-                    for (const folder of folders) {
+                for (const folder of g) {
 
-                        let i = info.clone()
-                        const syntaxOutput = i.getString(settings.SETTINGS_KEY.SYNTAX_OUTPUT)
-                        const outputPath = path.join(i.getString(settings.SETTINGS_KEY.OUTPUT), folder)
-                        i.set(settings.SETTINGS_KEY.OUTPUT, outputPath)
-                        i.set(settings.SETTINGS_KEY.PATH, folder)
-                        i.set(settings.SETTINGS_KEY.SYNTAX_OUTPUT, replaceLanguage(syntaxOutput, language))
-                        i.set(settings.SETTINGS_KEY.LIST_ARGS, { "language": language })
+                    let i = info.clone()
+                    const syntaxOutput = i.getString(settings.SETTINGS_KEY.SYNTAX_OUTPUT)
+                    const outputPath = path.join(i.getString(settings.SETTINGS_KEY.OUTPUT), folder)
+                    i.set(settings.SETTINGS_KEY.OUTPUT, outputPath)
+                    i.set(settings.SETTINGS_KEY.PATH, folder)
+                    i.set(settings.SETTINGS_KEY.SYNTAX_OUTPUT, replaceLanguage(syntaxOutput, language))
+                    i.set(settings.SETTINGS_KEY.LIST_ARGS, { "language": language })
 
-                        let listExclusions = i.getArray(settings.SETTINGS_KEY.EXCLUDE_LIST)
-                        if (listExclusions) {
-                            listExclusions.map(x => replaceLanguage(x, language))
-                            i.set(settings.SETTINGS_KEY.EXCLUDE_LIST, listExclusions)
-                        }
-
-                        listPromises.push(Preprocess(i))
+                    let listExclusions = i.getArray(settings.SETTINGS_KEY.EXCLUDE_LIST)
+                    if (listExclusions) {
+                        listExclusions.map(x => replaceLanguage(x, language))
+                        i.set(settings.SETTINGS_KEY.EXCLUDE_LIST, listExclusions)
                     }
-                    Promise.all(listPromises).then(() => { resolve() })
-                })
+
+                    listPromises.push(Preprocess(i))
+                }
+                Promise.all(listPromises).then(() => { resolve() })
             }
         }
         else {
             let listPromises = [];
-            glob(inTargetPath, (error, folders) => {
+            console.log(path.resolve(inTargetPath))
+            const g = new Glob(inTargetPath, { mark: true })
+            for (let folder of g) {
+                let i = info.clone()
+                const outputPath = path.join(i.getString(settings.SETTINGS_KEY.OUTPUT), folder)
+                i.set(settings.SETTINGS_KEY.OUTPUT, outputPath)
+                i.set(settings.SETTINGS_KEY.PATH, folder)
+                const syntaxOutput = i.getString(settings.SETTINGS_KEY.SYNTAX_OUTPUT);
+                i.set(settings.SETTINGS_KEY.SYNTAX_OUTPUT, syntaxOutput)
 
-                for (let folder of folders) {
-                    let i = info.clone()
-                    const outputPath = path.join(i.getString(settings.SETTINGS_KEY.OUTPUT), folder)
-                    i.set(settings.SETTINGS_KEY.OUTPUT, outputPath)
-                    i.set(settings.SETTINGS_KEY.PATH, folder)
-                    const syntaxOutput = i.getString(settings.SETTINGS_KEY.SYNTAX_OUTPUT);
-                    i.set(settings.SETTINGS_KEY.SYNTAX_OUTPUT, syntaxOutput)
-
-                    listPromises.push(Preprocess(i))
-                }
-                Promise.all(listPromises).finally(() => { resolve() })
-            });
-
+                listPromises.push(Preprocess(i))
+            }
+            Promise.all(listPromises).finally(() => { resolve() })
         }
     })
 }
 
 const info = new settings.Settings()
 info.load(args)
-
 let pathToProcess = info.getString(settings.SETTINGS_KEY.PATH);
+
 if (pathToProcess.length > 0) {
 
     async function run(info) {
