@@ -1,9 +1,9 @@
-import path from 'path';
-import * as preproc from '../lib/preprocessor.js';
-import * as settings from '../lib/settings.js';
-import { assert } from 'chai';
-import fs from 'fs';
+const preproc = require("../lib/preprocessor.js")
+const settings = require("../lib/settings.js")
+const path = require("path")
+var assert = require('chai').assert;
 
+const fs = require('fs');
 var rmDir = function (dir, rmSelf) {
     var files;
     rmSelf = (rmSelf === undefined) ? true : rmSelf;
@@ -26,14 +26,16 @@ var rmDir = function (dir, rmSelf) {
 
 
 describe('Preprocessor', function () {
-    describe('References', function () {
+    describe('References', async function () {
         const folderPath = "test/Resources/Test_Ref/"
         let info = new settings.Settings()
         info.set(settings.SETTINGS_KEY.PATH, folderPath)
         info.set(settings.SETTINGS_KEY.OUTPUT, ".")
 
         var p = new preproc.Preprocessing(info)
-        p.collect()
+        before(async function () {
+            await p.collect()
+        });
         it('Number of references', function () {
             const map = p._refManager._ref
             assert.equal(map.size, 8)
@@ -74,7 +76,9 @@ describe('Preprocessor', function () {
         info.set(settings.SETTINGS_KEY.PATH, folderPath)
         info.set(settings.SETTINGS_KEY.OUTPUT, dest)
         var p = new preproc.Preprocessing(info)
-        p.run()
+        before(async function () {
+            await p.run()
+        });
 
         it('Files consistency', function () {
             var bi = 0
@@ -105,7 +109,9 @@ describe('Preprocessor', function () {
         info.set(settings.SETTINGS_KEY.PATH, folderPath)
         info.set(settings.SETTINGS_KEY.OUTPUT, "")
         var p = new preproc.Preprocessing(info)
-        p.collect()
+        before(async function () {
+            await p.collect()
+        });
         it('Check syntax', function () {
             let c = p.getSyntaxObject()
             assert.equal(c["commands"]["Collection"]["entries()"], "new Collection")
@@ -114,20 +120,25 @@ describe('Preprocessor', function () {
 
     });
 
-    describe('Syntax array', async function () {
+    describe('Syntax array', function () {
         const folderPath = "./test/Resources/Test_array/"
         let info = new settings.Settings()
         info.set(settings.SETTINGS_KEY.PATH, folderPath)
         info.set(settings.SETTINGS_KEY.OUTPUT, "")
         const p = new preproc.Preprocessing(info)
-        await p.collect()
-        const syntaxObject = p.getSyntaxObject()
+        let syntaxObject = null;
         const dest = "./test/OUTPUT_SYNTAX/Syntax.json"
-        fs.mkdirSync(path.parse(dest).dir, {recursive:true})
-        if (fs.existsSync(dest))
-            fs.rmSync(dest);
 
-        fs.writeFileSync(dest, JSON.stringify(syntaxObject))
+        before(async function () {
+            await p.collect();
+            syntaxObject = p.getSyntaxObject();
+            fs.mkdirSync(path.parse(dest).dir, { recursive: true })
+            if (fs.existsSync(dest))
+                fs.rmSync(dest);
+            fs.writeFileSync(dest, JSON.stringify(syntaxObject))
+        });
+
+
 
         it('Check syntax', function () {
             assert.equal(syntaxObject != undefined, true)
@@ -149,7 +160,7 @@ describe('Preprocessor', function () {
                 for (const [functionName, info] of Object.entries(value)) {
                     if (Object.hasOwn(info, "Params")) {
                         for (const param of info["Params"]) {
-                            if (param.length == 3){
+                            if (param.length == 3) {
                                 const hasAnArrow = param[2].includes("<-") || param[2].includes("->") || param[2].includes("<->")
                                 assert.equal(hasAnArrow, true, `${functionName} has no valid arrow: ${param[2]}`)
                             }
