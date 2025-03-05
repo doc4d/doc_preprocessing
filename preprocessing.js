@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 
-const preproc = require("./lib/preprocessor")
-const settings = require("./lib/settings")
-const yargs = require('yargs');
-const args = yargs.argv
-const path = require('path')
-const fs = require('fs')
-const glob = require("glob");
+import preproc from "./lib/preprocessor.js";
+import settings from "./lib/settings.js";
+import yargs from 'yargs';
+import path from 'path';
+import fs from 'fs';
+import glob from 'glob';
+
+const args = yargs.argv;
 
 
 function write(inPath, newContent) {

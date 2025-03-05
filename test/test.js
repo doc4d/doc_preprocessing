@@ -1,9 +1,9 @@
-const preproc = require("../lib/preprocessor")
-const settings = require("../lib/settings")
-const path = require("path")
-var assert = require('chai').assert;
+import path from 'path';
+import * as preproc from '../lib/preprocessor.js';
+import * as settings from '../lib/settings.js';
+import { assert } from 'chai';
+import fs from 'fs';
 
-const fs = require('fs');
 var rmDir = function (dir, rmSelf) {
     var files;
     rmSelf = (rmSelf === undefined) ? true : rmSelf;
