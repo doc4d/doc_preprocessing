@@ -6,7 +6,7 @@ const yargs = require('yargs');
 const args = yargs.argv
 const path = require('path')
 const fs = require('fs')
-const { Glob } = require("glob");
+const { glob } = require("glob");
 
 
 function write(inPath, newContent) {
@@ -44,9 +44,9 @@ function preprocessMultipleFolders(inTargetPath, info) {
         if (listLanguages.length > 0) {
             for (let language of listLanguages) {
                 const targetPath = replaceLanguage(inTargetPath, language)
-                const g = new Glob(targetPath, { mark: true })
+                const folders = glob.sync(targetPath, { mark: true });
 
-                for (const folder of g) {
+                for (const folder of folders) {
 
                     let i = info.clone()
                     const syntaxOutput = i.getString(settings.SETTINGS_KEY.SYNTAX_OUTPUT)
@@ -69,9 +69,8 @@ function preprocessMultipleFolders(inTargetPath, info) {
         }
         else {
             let listPromises = [];
-            console.log(path.resolve(inTargetPath))
-            const g = new Glob(inTargetPath, { mark: true })
-            for (let folder of g) {
+            const folders = glob.sync(inTargetPath, { mark: true });
+            for (let folder of folders) {
                 let i = info.clone()
                 const outputPath = path.join(i.getString(settings.SETTINGS_KEY.OUTPUT), folder)
                 i.set(settings.SETTINGS_KEY.OUTPUT, outputPath)
