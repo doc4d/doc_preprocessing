@@ -10,9 +10,9 @@
     "build_array_translate": {
         "path":"test/Resources/i18n/%language%/",
         "output":"./test/OUTPUT",
-        "exclude_list":["exclude"],
+        "exclude_list":["Test_array/exclude"],
         "languages":["es", "fr"],
-        "syntax_output":"./syntax/%language%.lproj/syntax%LANGUAGE%.json",
+        "syntax_output":"./test/OUTPUT_SYNTAX/%language%.lproj/syntax%LANGUAGE%.json",
         "syntax_pretty":true
     },
     "build_syntax": {

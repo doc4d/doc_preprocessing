@@ -203,8 +203,17 @@ describe("Test command line", function () {
             await cmd.processSettingsMultipleFolder(info);
         });
         it("Check file exists", function () {
-            assert.equal(fs.existsSync(path.join(dest, "test/Resources/i18n/es/Test_array/CollectionClass.md")), true)
-            assert.equal(fs.existsSync(path.join(dest, "test/Resources/i18n/fr/Test_array/CollectionClass.md")), true)
+            assert.equal(fs.existsSync(path.join(dest, "test/Resources/i18n/es/Test_array/exclude/file.md")), false)
+            assert.equal(fs.existsSync(path.join(dest, "test/Resources/i18n/fr/Test_array/exclude/file.md")), false)
+            assert.equal(fs.existsSync(path.join(dest, "test/Resources/i18n/es/Test_array/Sample.md")), true)
+            assert.equal(fs.existsSync(path.join(dest, "test/Resources/i18n/fr/Test_array/Sample.md")), true)
+        });
+
+        it("Check syntax exists", function () {
+            assert.equal(fs.existsSync("./test/OUTPUT_SYNTAX/es.lproj/syntaxES.json"), true)
+            assert.equal(fs.existsSync("./test/OUTPUT_SYNTAX/fr.lproj/syntaxFR.json"), true)
+            const syntax = JSON.parse(fs.readFileSync("./test/OUTPUT_SYNTAX/es.lproj/syntaxES.json"))
+            assert.equal(syntax["_command_"]===undefined, true)
         });
     });
 });
