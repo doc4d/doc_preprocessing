@@ -3608,3 +3608,23 @@ If several values are passed, they are inserted all at once, which means that th
 
 
 <!-- REF #collection.multiple().Syntax -->**.countValues**( *value* : any \{; *propertyPath* : Text \} ) : Real<!-- END REF -->
+
+## .at()
+
+<details><summary>History</summary>
+
+|Release|Changes|
+|---|---|
+|20|Added|
+
+</details>
+
+<!-- REF #collection.atPipe().Syntax -->**.at**( *index* : Integer | TEXT) : any <!-- END REF -->
+<!-- IREF #collection.atPipe().deprecated -->
+
+<!-- REF #collection.atPipe().Params -->
+|Parameter|Type||Description|
+|---------|--- |:---:|------|
+|index|Integer|->|Index of element to return|
+|Result|any |<-|The element at that index|
+<!-- END REF -->
