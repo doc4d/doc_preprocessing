@@ -5,7 +5,8 @@
   "main": "preprocessing.js",
   "type": "commonjs",
   "scripts": {
-    "test": "mocha"
+    "test": "mocha",
+    "test_report": "nyc --reporter=text mocha"
   },
   "author": "Guillaume kotulski <guillaume.kotulski@4d.com>",
   "license": "MIT",
@@ -41,6 +42,7 @@
   "devDependencies": {
     "chai": "^5.2",
     "glob": "^11.0",
-    "mocha": "^11.1"
+    "mocha": "^11.1",
+    "nyc": "^17.1.0"
   }
 }

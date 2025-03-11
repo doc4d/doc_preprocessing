@@ -2,8 +2,9 @@ const preproc = require("../lib/preprocessor.js")
 const settings = require("../lib/settings.js")
 const path = require("path")
 var assert = require('chai').assert;
-
+const cmd = require("../lib/processCommandLine.js")
 const fs = require('fs');
+const {show, MESSAGE} = require("../lib/log.js")
 var rmDir = function (dir, rmSelf) {
     var files;
     rmSelf = (rmSelf === undefined) ? true : rmSelf;
@@ -170,5 +171,51 @@ describe('Preprocessor', function () {
             }
         });
 
+    });
+
+});
+
+describe("Test command line", function () {
+    const folderPath = "./test/Resources/"
+    const dest = "./test/OUTPUT/"
+
+    before(function () {
+        if (fs.existsSync(dest))
+            rmDir(dest);
+    });
+
+
+    describe("Process settings", function () {
+        before(async function () {
+            let info = new settings.Settings();
+            info.load({ "settings_type": 'build_array' }, path.join(folderPath, "Test_configuration/basic/"));
+            await cmd.processSettingsMultipleFolder(info);
+            console.log("done")
+        });
+        it("Check file exists", function () {
+            assert.equal(fs.existsSync(path.join(dest, "test/Resources/Test_array/CollectionClass.md")), true)
+        });
+    });
+
+    describe("Process settings i18n", function () {
+        before(async function () {
+            let info = new settings.Settings();
+            info.load({ "settings_type": 'build_translate_array' }, path.join(folderPath, "Test_configuration/basic/"));
+            await cmd.processSettingsMultipleFolder(info);
+            console.log("done")
+        });
+        it("Check file exists", function () {
+            assert.equal(fs.existsSync(path.join(dest, "test/Resources/Test_array/CollectionClass.md")), true)
+        });
+    });
+});
+
+
+describe("Test log", function () {
+    it("Log", function () {
+        show(MESSAGE.ERROR, "Test")
+        show(MESSAGE.WARNING, "Test")
+        show(MESSAGE.INFORMATION, "Test")
+        show(MESSAGE.ANY, "Test")
     });
 });
