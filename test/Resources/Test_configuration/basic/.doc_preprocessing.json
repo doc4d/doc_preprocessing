@@ -8,8 +8,12 @@
         "output":"./test/OUTPUT"
     },
     "build_array_translate": {
-        "path":"test/Resources/i18n/%language%/*/",
-        "languages":["es", "fr"]
+        "path":"test/Resources/i18n/%language%/",
+        "output":"./test/OUTPUT",
+        "exclude_list":["exclude"],
+        "languages":["es", "fr"],
+        "syntax_output":"./syntax/%language%.lproj/syntax%LANGUAGE%.json",
+        "syntax_pretty":true
     },
     "build_syntax": {
         "path":"./docs/",

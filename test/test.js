@@ -190,7 +190,6 @@ describe("Test command line", function () {
             let info = new settings.Settings();
             info.load({ "settings_type": 'build_array' }, path.join(folderPath, "Test_configuration/basic/"));
             await cmd.processSettingsMultipleFolder(info);
-            console.log("done")
         });
         it("Check file exists", function () {
             assert.equal(fs.existsSync(path.join(dest, "test/Resources/Test_array/CollectionClass.md")), true)
@@ -200,12 +199,12 @@ describe("Test command line", function () {
     describe("Process settings i18n", function () {
         before(async function () {
             let info = new settings.Settings();
-            info.load({ "settings_type": 'build_translate_array' }, path.join(folderPath, "Test_configuration/basic/"));
+            info.load({ "settings_type": 'build_array_translate' }, path.join(folderPath, "Test_configuration/basic/"));
             await cmd.processSettingsMultipleFolder(info);
-            console.log("done")
         });
         it("Check file exists", function () {
-            assert.equal(fs.existsSync(path.join(dest, "test/Resources/Test_array/CollectionClass.md")), true)
+            assert.equal(fs.existsSync(path.join(dest, "test/Resources/i18n/es/Test_array/CollectionClass.md")), true)
+            assert.equal(fs.existsSync(path.join(dest, "test/Resources/i18n/fr/Test_array/CollectionClass.md")), true)
         });
     });
 });
