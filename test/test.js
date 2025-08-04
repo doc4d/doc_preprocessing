@@ -4,7 +4,8 @@ const path = require("path")
 var assert = require('chai').assert;
 const cmd = require("../lib/processCommandLine.js")
 const fs = require('fs');
-const {show, MESSAGE} = require("../lib/log.js")
+const { show, MESSAGE } = require("../lib/log.js");
+
 var rmDir = function (dir, rmSelf) {
     var files;
     rmSelf = (rmSelf === undefined) ? true : rmSelf;
@@ -212,8 +213,33 @@ describe("Test command line", function () {
         it("Check syntax exists", function () {
             assert.equal(fs.existsSync("./test/OUTPUT_SYNTAX/es.lproj/syntaxES.json"), true)
             assert.equal(fs.existsSync("./test/OUTPUT_SYNTAX/fr.lproj/syntaxFR.json"), true)
-            const syntax = JSON.parse(fs.readFileSync("./test/OUTPUT_SYNTAX/es.lproj/syntaxES.json"))
-            assert.equal(syntax["_command_"]===undefined, true)
+            const content = fs.readFileSync("./test/OUTPUT_SYNTAX/es.lproj/syntaxES.json", { encoding: "utf-8" });
+
+            const syntax = JSON.parse(content)
+            assert.equal(syntax["_command_"] === undefined, true)
+        });
+    });
+
+    describe("Process settings i18n json", function () {
+        before(async function () {
+            let info = new settings.Settings();
+            info.load({ "settings_type": 'build_array_translate' }, path.join(folderPath, "Test_configuration/basic/json"));
+            await cmd.processSettingsMultipleFolder(info);
+        });
+        it("Check file exists", function () {
+            assert.equal(fs.existsSync(path.join(dest, "test/Resources/i18n/es/Test_array/exclude/file.md")), false)
+            assert.equal(fs.existsSync(path.join(dest, "test/Resources/i18n/fr/Test_array/exclude/file.md")), false)
+            assert.equal(fs.existsSync(path.join(dest, "test/Resources/i18n/es/Test_array/Sample.md")), true)
+            assert.equal(fs.existsSync(path.join(dest, "test/Resources/i18n/fr/Test_array/Sample.md")), true)
+        });
+
+        it("Check syntax exists", function () {
+            assert.equal(fs.existsSync("./test/OUTPUT_SYNTAX/es.lproj/syntaxES.json"), true)
+            assert.equal(fs.existsSync("./test/OUTPUT_SYNTAX/fr.lproj/syntaxFR.json"), true)
+            const content = fs.readFileSync("./test/OUTPUT_SYNTAX/es.lproj/syntaxES.json", { encoding: "utf-8" });
+
+            const syntax = JSON.parse(content)
+            assert.equal(syntax["_command_"] === undefined, true)
         });
     });
 });
