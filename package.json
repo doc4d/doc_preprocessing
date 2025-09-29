@@ -13,7 +13,8 @@
   "dependencies": {
     "chokidar": "^4.0",
     "simple-git": "^3.28",
-    "yargs": "^17.7"
+    "yargs": "^18.0",
+    "glob": "^11.0"
   },
   "repository": {
     "type": "git",
@@ -41,7 +42,6 @@
   },
   "devDependencies": {
     "chai": "^5.2",
-    "glob": "^11.0",
     "mocha": "^11.1",
     "nyc": "^17.1.0"
   }
