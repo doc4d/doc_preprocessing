@@ -5,8 +5,10 @@
   "main": "preprocessing.js",
   "type": "commonjs",
   "scripts": {
-    "test": "mocha",
-    "test_report": "nyc --reporter=text mocha"
+    "test": "mocha test/*.js",
+    "test_report": "nyc --reporter=text mocha test/*.js",
+    "test:unit": "mocha test/test-*.js",
+    "test:all": "mocha test/*.js"
   },
   "author": "Guillaume kotulski <guillaume.kotulski@4d.com>",
   "license": "MIT",
