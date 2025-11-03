@@ -242,6 +242,49 @@ describe("Test command line", function () {
             assert.equal(syntax["_command_"] === undefined, true)
         });
     });
+
+    describe("Process settings language placeholders", function () {
+        const workspaceRoot = path.join("test", "TMP_PLACEHOLDER_EXCLUDE");
+        const sourceRoot = path.join(workspaceRoot, "source");
+        const outputRoot = path.join(workspaceRoot, "output");
+        const toPosix = (p) => p.split(path.sep).join("/");
+        const language = "fr";
+        const keepFile = "keep.md";
+        const excludedFolder = `${language}_only`;
+        const excludedFile = "excluded.md";
+
+        beforeEach(function () {
+            fs.rmSync(workspaceRoot, { recursive: true, force: true });
+            fs.mkdirSync(path.join(sourceRoot, language, excludedFolder), { recursive: true });
+            fs.writeFileSync(path.join(sourceRoot, language, keepFile), "# Keep file\n");
+            fs.writeFileSync(path.join(sourceRoot, language, excludedFolder, excludedFile), "# Should be excluded\n");
+            fs.mkdirSync(outputRoot, { recursive: true });
+        });
+
+        afterEach(function () {
+            fs.rmSync(workspaceRoot, { recursive: true, force: true });
+        });
+
+        it("should honor placeholder substitutions inside exclude list", async function () {
+            const info = new settings.Settings();
+            info.set(settings.SETTINGS_KEY.PATH, `${toPosix(sourceRoot)}/%language%/`);
+            info.set(settings.SETTINGS_KEY.OUTPUT, toPosix(outputRoot));
+            info.set(settings.SETTINGS_KEY.LANGUAGES_LIST, [language]);
+            info.set(settings.SETTINGS_KEY.EXCLUDE_LIST, ["%language%_only"]);
+            info.set(settings.SETTINGS_KEY.SYNTAX_OUTPUT, "");
+            info.set(settings.SETTINGS_KEY.WATCH, false);
+
+            await cmd.processSettingsMultipleFolder(info);
+
+            const processedBase = path.join(outputRoot, sourceRoot, language);
+            const keepOutput = path.join(processedBase, keepFile);
+            const excludedOutput = path.join(processedBase, excludedFolder, excludedFile);
+
+            assert.equal(fs.existsSync(keepOutput), true, "Expected non-excluded file to be copied");
+            assert.equal(fs.existsSync(excludedOutput), false, "Expected placeholder exclusion to prevent copy");
+        });
+    });
+
 });
 
 
