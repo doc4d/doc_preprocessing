@@ -1,6 +1,6 @@
 {
   "name": "@4dsas/doc_preprocessing",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "description": "Preprocess 4D doc to be built by docusaurus",
   "main": "preprocessing.js",
   "type": "commonjs",
@@ -13,10 +13,10 @@
   "author": "Guillaume kotulski <guillaume.kotulski@4d.com>",
   "license": "MIT",
   "dependencies": {
-    "chokidar": "^4.0",
+    "chokidar": "^5.0",
     "simple-git": "^3.28",
     "yargs": "^18.0",
-    "glob": "^11.0"
+    "glob": "^13.0"
   },
   "repository": {
     "type": "git",
